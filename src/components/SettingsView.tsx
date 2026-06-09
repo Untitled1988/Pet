@@ -38,6 +38,7 @@ export default function SettingsView({
   const [emailInput, setEmailInput] = useState(user.email);
   const [avatarInput, setAvatarInput] = useState(user.avatar);
   const [isSaved, setIsSaved] = useState(false);
+  const [directKeyInput, setDirectKeyInput] = useState(localStorage.getItem("DEEPSEEK_DIRECT_API_KEY") || "");
 
   // Submit profile edits
   const handleProfileSubmit = (e: React.FormEvent) => {
@@ -50,8 +51,14 @@ export default function SettingsView({
       role: user.role
     });
 
+    if (directKeyInput.trim()) {
+      localStorage.setItem("DEEPSEEK_DIRECT_API_KEY", directKeyInput.trim());
+    } else {
+      localStorage.removeItem("DEEPSEEK_DIRECT_API_KEY");
+    }
+
     setIsSaved(true);
-    onAddActivityLog('系统', `修改了管理员个人参数 (${nameInput})。`, 'system');
+    onAddActivityLog('系统', `修改了管理员个人参数与智脑智达密钥。`, 'system');
     setTimeout(() => setIsSaved(false), 3000);
   };
 
@@ -215,13 +222,13 @@ export default function SettingsView({
                 <span>AI 宠物管家专属智脑配置</span>
               </h4>
               <span className="text-[10px] font-bold bg-[#2dd4bf]/20 text-[#00574d] px-2 py-0.5 rounded-full animate-pulse">
-                服务在线
+                智能容灾就绪
               </span>
             </div>
 
             <div className="space-y-3.5 text-xs text-[#3c4a46] leading-relaxed">
               <p>
-                本系统已通过后端网关无缝接入 <strong>DeepSeek API</strong> 引擎。您的敏感 API 密钥存储于服务器环境，确保数据安全：
+                本系统默认通过后端网关无缝接入 <strong>DeepSeek API</strong> 智能引擎。
               </p>
               
               <div className="bg-[#f4fbf8] p-3 rounded-xl border border-[#2dd4bf]/20 space-y-2">
@@ -231,7 +238,7 @@ export default function SettingsView({
                 </div>
                 <div className="flex justify-between text-[10px] font-bold text-gray-500">
                   <span>运行环境</span>
-                  <span className="text-[#006b5f]">Server-Side Node.js Gateway</span>
+                  <span className="text-[#006b5f]">自动模式 (网关/端对端备份)</span>
                 </div>
                 <div className="flex justify-between text-[10px] font-bold text-gray-500">
                   <span>预设人格</span>
@@ -239,7 +246,29 @@ export default function SettingsView({
                 </div>
               </div>
 
-              <p className="text-[11px] bg-amber-50 p-2.5 rounded border border-amber-200 text-amber-800 font-medium animate-pulse">
+              {/* Vercel Static deployment resolution input */}
+              <div className="space-y-1.5 pt-1.5 border-t border-dashed border-[#bacac5]/20">
+                <label className="font-bold text-[#161d1b] block">
+                  Vercel 部署 / 浏览器直通 DeepSeek 秘钥 (可选)
+                </label>
+                <p className="text-[10px] text-gray-500 leading-normal">
+                  如果您将系统部署至 **Vercel** 静态平台或遇到了“大模型服务器连接失败”，请在此填入您的 DeepSeek API 金钥 (以 sk- 开头)。系统将自动切换为安全端到端浏览器直接连线，直达官方接口，完美解决网络与环境阻隔！
+                </p>
+                <input 
+                  type="password"
+                  placeholder="请输入您的 sk- 秘钥 (数据仅存储于您本地的浏览器中)"
+                  value={directKeyInput}
+                  onChange={(e) => setDirectKeyInput(e.target.value)}
+                  className="w-full bg-[#f4fbf8] border-gray-300 rounded-xl text-xs py-2 px-3 focus:outline-none focus:ring-1 focus:ring-[#006b5f] font-mono text-[#161d1b]"
+                />
+                {directKeyInput && (
+                  <p className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
+                    <Check className="w-3 h-3" /> 已激活端对端直通托管模式！
+                  </p>
+                )}
+              </div>
+
+              <p className="text-[11px] bg-amber-50 p-2.5 rounded border border-amber-200 text-amber-800 font-medium">
                 <strong>智能提醒:</strong> 您的所有狗狗列表将支持【一键创作营销朋友圈文案】与【AI 生育/诊断学评估】，随时在狗狗详情页唤醒使用。
               </p>
             </div>

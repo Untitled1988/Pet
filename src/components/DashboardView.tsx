@@ -17,6 +17,7 @@ import {
   UserCheck
 } from 'lucide-react';
 import { Dog, Task, ActivityLog, UserProfile } from '../types';
+import { callAiChat } from '../lib/ai';
 
 interface DashboardViewProps {
   dogs: Dog[];
@@ -72,22 +73,12 @@ export default function DashboardView({
     setIsAiBriefLoading(true);
     setAiBriefingText('');
     try {
-      const response = await fetch('/api/gemini/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: `我目前有 ${totalPets} 只狗狗，健康状态正常的是 ${activePets} 只，有 ${sickPets} 只处于生病警戒状态。今天日常打理管理任务的总完成度为 ${completedPercentage}%。请以一个资深专业、亲切温暖的“繁育专家老陈”的管理诊断身份，结合当前的这几项指标做出一段150字以内的简明提醒短评。重点指导：健康看护与代办推进。字数千万不要多，语气要亲切懂行。`
-        })
-      });
-      const data = await response.json();
-      if (data.error) {
-        setAiBriefingText(`大模型云端评估受阻: ${data.error}`);
-      } else {
-        setAiBriefingText(data.text || '暂无精细化诊断，维持正常运作路线！');
-      }
+      const prompt = `我目前有 ${totalPets} 只狗狗，健康状态正常的是 ${activePets} 只，有 ${sickPets} 只处于生病警戒状态。今天日常打理管理任务的总完成度为 ${completedPercentage}%。请以一个资深专业、亲切温暖的“繁育专家老陈”的管理诊断身份，结合当前的这几项指标做出一段150字以内的简明提醒短评。重点指导：健康看护与代办推进。字数千万不要多，语气要亲切懂行。`;
+      const replyText = await callAiChat(prompt);
+      setAiBriefingText(replyText || '暂无精细化诊断，维持正常运作路线！');
     } catch (err: any) {
       console.error(err);
-      setAiBriefingText('大模型服务器连接失败，请确保本地 Express + Vite 前后端正常工作、GEMINI_API_KEY 已配置完备。');
+      setAiBriefingText(err.message || '大模型服务器连接失败，请确保本地 Express + Vite 前后端正常工作，或在设置页面提供您的 DeepSeek API Key 开启浏览器自连。');
     } finally {
       setIsAiBriefLoading(false);
     }

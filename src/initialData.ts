@@ -11,13 +11,13 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '公',
     weight: 28.5,
     remarks: '非常活泼，喜欢球类运动，对鸡肉过敏。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrl_UHYDqYIaYpzozMTtDsoNGv6cJHaDCdYi2ltjXsuTE5En_5EFPJEBCKaVs58JGxmIkQw7bJkiQ4XiHfqT0SX_26HljByyJVCfzcbws0vU0zcpDYd14Vsj84nzBqOi8-TSHFdzN63jYtfDHV1T2vx5CfM_p7PeW9zoxV4xvdyucLSmGu1AmcBnVb2bZCuKzf-IFs0-YzhipSXqWTAPvctXE-Z9ElEdS35HmSSSRwKvfo2N-PNt8X1C8UA6n_9hHvVL_MEP-93yQ',
+    image: '/images/dog_golden.svg',
     isFavorite: true,
     dailyTasks: [],
     healthLogs: [],
     growthPhotos: [
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAxNFqBdbZ02A5JOpV0VQoJSENyLg9wzS7WbovXpKr-dVhIOI3ybWBg4zVjlzIbAR5LwrY-kclQNqmy3Zs7A20W29zeNJJ5CRIuXgTWsj79xrZxNo7CJRAsfCdaj4WnfF6rssbxvHKZaH2xXBelpgyFQTNN4XI4TZLbe2zFgvplkzh1R9pAXhDAGh7yEPFB0Xhh7-MgaN_3KuUfWep9BT-yIiqF0PNL9OwfyQ3YJflXlxaS9YrSddipjtjuesS2YYlKfB5t6kv2PUM',
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDrl_UHYDqYIaYpzozMTtDsoNGv6cJHaDCdYi2ltjXsuTE5En_5EFPJEBCKaVs58JGxmIkQw7bJkiQ4XiHfqT0SX_26HljByyJVCfzcbws0vU0zcpDYd14Vsj84nzBqOi8-TSHFdzN63jYtfDHV1T2vx5CfM_p7PeW9zoxV4xvdyucLSmGu1AmcBnVb2bZCuKzf-IFs0-YzhipSXqWTAPvctXE-Z9ElEdS35HmSSSRwKvfo2N-PNt8X1C8UA6n_9hHvVL_MEP-93yQ'
+      '/images/dog_shiba.svg',
+      '/images/dog_golden.svg'
     ]
   },
   {
@@ -29,12 +29,12 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '母',
     weight: 10.2,
     remarks: '性格温顺，近期对花粉有轻微过敏，进餐时需要配合益生菌服用。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDm0LMKyR2SBYlcT4EuwfhlulOI7GmFj2RmJd19YiaqtvKb0doF_9BRnyzB-2o7zB_YSyvoJx4Qiue8K1qLHeRsU4xuQreKknHODVsW54AWSUYtweGi1P4HdznAotY_CyD_WsJi6okYj877sEKE_RHMcfAxqPIEckTwmgHm7C1Ruvq5ICE4qnaepIHq0wZUSjVZhc16V_xYOoeFQN6sNtx01YBP10MwdWzkIPu_FbyQlGCXOFmmHG4bWZUpx1jr3HldHcuw9NiObCw',
+    image: '/images/dog_shiba.svg',
     isFavorite: false,
     dailyTasks: [],
     healthLogs: [],
     growthPhotos: [
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuDm0LMKyR2SBYlcT4EuwfhlulOI7GmFj2RmJd19YiaqtvKb0doF_9BRnyzB-2o7zB_YSyvoJx4Qiue8K1qLHeRsU4xuQreKknHODVsW54AWSUYtweGi1P4HdznAotY_CyD_WsJi6okYj877sEKE_RHMcfAxqPIEckTwmgHm7C1Ruvq5ICE4qnaepIHq0wZUSjVZhc16V_xYOoeFQN6sNtx01YBP10MwdWzkIPu_FbyQlGCXOFmmHG4bWZUpx1jr3HldHcuw9NiObCw'
+      '/images/dog_shiba.svg'
     ]
   },
   {
@@ -46,7 +46,7 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '公',
     weight: 12.8,
     remarks: '活泼好动，喜欢贴贴。已被江北陈先生家庭幸福收养，定期返图显示其状态极佳！',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAh63_jYJJ_Tj5AnLXMK1L1t_X4RzAcNJg2WmHeDKAqILacPe9o4YEJAvAuH47nDmJ8rWTFsu9ZMFbBYXLPnUteJjQDWe93mRdEMGuNrfWveLbeDmkwpF7CJQ-hFSTkPMqgVJupVlT764CTLslvyhEDv388Z76yc0UZ4aCp7eFfFK4tUdkL0MrbWJ4XeCNxKQS_qUUCy9znAOja6W77rbTdLS1A_m2YglQ_NLQb_BUsXqP_UHF0bzgQYZy5x7sLI43yIOcakgk45zU',
+    image: '/images/dog_corgi.svg',
     isFavorite: false,
     dailyTasks: [],
     healthLogs: [],
@@ -61,7 +61,7 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '公',
     weight: 32.4,
     remarks: '非常温顺和乖巧，已通过基本服从性训练，擅长做看护伴侣。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAlENDOH3icoz1LhdWVYDIkZ3qp_9KjvSc-8t7FJTGMAJYJF_KHltlZe2jis9DlIY_0L_cc4_REr7_WsTQGifEFMU_3PwTABxJo8P5efQ6Ujdxykw-anGMl16evVvlZ1zSpqsXzNkDnOAM7d4T46Ybk3d8jlHlbGFjbUD4iJgZeZ2VvuW85sutY7SQ5v2M8Zu0LflARsIPw_4kTw2AsiwbPsbB-3eIWXGNUSAhj0b9nrZFWawOdE4dTMDiW7NfjJZP3q72X-9wISJ4',
+    image: '/images/dog_labrador.svg',
     isFavorite: true,
     dailyTasks: [],
     healthLogs: [],
@@ -76,7 +76,7 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '公',
     weight: 11.5,
     remarks: '贪吃好睡，特别爱凑热闹。健康状态极佳，毛发光亮。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCf68HPWFSnJ-X4wYWEbGFhgNvS7vINvhQ_vnO7GZvOki52056OR-vuKVWF5ZhfLs5YBUA8idDCajJ0MQyjjaopzeFNFGYbV9VUGnELKep89qay2-WfV7tYAC7cXVpsaWKFHh7xkRHFEtKMokcXbqSGMIhUX6_N7Dl-pEVck4cz3aoyp3XPF8c09oC04i53WNrRbWgFBlBlgqxX3Xb2P75iJ9gsW_0vCbsm_poJYXF3VjO0Nem44u2k2alXScyR6s_iSdyZrJd-51Y',
+    image: '/images/dog_french_bulldog.svg',
     isFavorite: false,
     dailyTasks: [],
     healthLogs: [],
@@ -91,7 +91,7 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '公',
     weight: 13.5,
     remarks: '精力极其旺盛。目前由于左后腿轻微扭伤正在静养，并每日配合热敷。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCZFC11TLWTwn2afMcB_5Rt-G35uShWNUVKXrLBHLaUVGu-aZhi6fW6BKYFE515pJnQDW3fL_2gZHN4OdXedzgVbhqSoMvd3iok-KWPsz3ALAnyboOdzoij5CPVM2MJnLzjqJ6iKAvadJ5mRDY9P-0B4zxcK9PK7Hs1rm1MKFzlMMsUVEd16pSAyJQcUI_rlmFdyHX-SBGbUz1fixWalasnvKFs-ccVnRpHB901LC9jnChDm6UUht3RdsIDzl-hkGbV8SmIumAVgu4',
+    image: '/images/dog_beagle.svg',
     isFavorite: false,
     dailyTasks: [],
     healthLogs: [],
@@ -106,7 +106,7 @@ export const INITIAL_DOGS: Dog[] = [
     gender: '母',
     weight: 22.0,
     remarks: '标准的微笑天使。喜欢拍照，极其亲人，目前作为展示明星。',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDrm0LmXO9jDDC4096dQSjTI_Qi-bCM7oopnVF8qhdOBGRqcmnoSt9lqPCN5TrZ4WrgH3n94K8fd03ZETxuOC_o0E5taM35OKYLQ4DMeo4syWNeU_B9MLVN8n0Vze_BmvLfZLxPn2hsdZGyCbMbODcEdv3mBggY3CJhXLQU8SD0y5FjwZn0TPXpGmVy0J_Ad2LP8dlZn2rg6obP4qPdUOBK8K33ZeRe-jyHLDYy25Kpfh0CHPp6Uaj0cIFJeRBnMQk9KXrwuTCAX_o',
+    image: '/images/dog_samoyed.svg',
     isFavorite: true,
     dailyTasks: [],
     healthLogs: [],
@@ -210,7 +210,7 @@ export const INITIAL_HEALTH_LOGS: HealthLog[] = [
     details: '完成了年度犬五联疫苗与狂犬疫苗接种。接种后精神状态良好，进食正常。下次加强接种建议在2024年10月底进行。',
     hospital: '康诺专业宠物医院（合作机构）',
     doctor: '主理人 老陈',
-    attachments: ['https://lh3.googleusercontent.com/aida-public/AB6AXuCSwXiwBHMDthNdimnZA1B64pjUWg4wSJ9hIWFfFdKwzuzAKvh_dBNE4Cj41RKd-Bohmkg9eYaNHQoM76qY0yKX456jfP84If_y0c3ubuG4uwTqmDfoagtPJjDXVyyK287mdS52EzLWrpB56uRUgHoMVOCkbe_CWDKUL--CIXlJiV9-bcmpukSmddreRBfsITpkGDs_TeppOef1t8eRzNNiZbhXXAgAKKxtv_JGdGIf4iOZGWD9Kof3imW6-1YvHI7RNosb6msWceA']
+    attachments: ['/images/attachment.svg']
   },
   {
     id: 'log_2',
@@ -249,7 +249,7 @@ export const INITIAL_HEALTH_LOGS: HealthLog[] = [
     dogName: '豆豆',
     dogBreed: 'Poodle',
     details: '由于由幼犬粮转换成犬粮导致的胃肠应激，已开具活性益生菌和肠胃处方湿粮进行过渡。观察48小时，未见便血。',
-    attachments: ['https://lh3.googleusercontent.com/aida-public/AB6AXuCSwXiwBHMDthNdimnZA1B64pjUWg4wSJ9hIWFfFdKwzuzAKvh_dBNE4Cj41RKd-Bohmkg9eYaNHQoM76qY0yKX456jfP84If_y0c3ubuG4uwTqmDfoagtPJjDXVyyK287mdS52EzLWrpB56uRUgHoMVOCkbe_CWDKUL--CIXlJiV9-bcmpukSmddreRBfsITpkGDs_TeppOef1t8eRzNNiZbhXXAgAKKxtv_JGdGIf4iOZGWD9Kof3imW6-1YvHI7RNosb6msWceA'],
+    attachments: ['/images/attachment.svg'],
     tags: ['补充剂：益生菌', '饮食建议：成犬温水泡粮']
   }
 ];
@@ -286,7 +286,7 @@ export const INITIAL_TEAM: TeamMember[] = [
     email: 'wang.xh@pawmanager.com',
     role: '高级宠物护理员',
     status: '在线',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAp6QUj6MSDYXt-bpEmBeWxQhRbO1n0c4v5Kb3RIlpMtUfWIpCg6rMx9V3QdP2gZtO8kD3XREGdiyck8USVAvn8sxa7lg4_c7LmATj-brRJAKPmQQpoc8EYP9byR8EyvXOUchkc3k0wlGxJ3cTkrItHLCgSB1Yyw80Y1oiSkH-c2e2yfJokSWYKcj5_cTWVvkz4Tvo1jA2d1_PjeDBIHTjDDAJSG_wzgHle7n2ak2VstvhgLHmePM-e3yCFL4WLyodL0AGL3LpIxu0'
+    avatar: '/images/avatar_wang.svg'
   },
   {
     id: 'm_2',
@@ -294,7 +294,7 @@ export const INITIAL_TEAM: TeamMember[] = [
     email: 'zhang.dq@pawmanager.com',
     role: '销售与寄养管家',
     status: '离线',
-    avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBEE1iOLOTxIjM8nCzbGAcpGhJoRS7BNKc9dgiSc2vobCTsKS6_Lg0dvW9WiOgF8shPBVZVO7UqXPWWoM2Aq169aqWOrPsr3oaTLXiJU4lyKLn9n4OXEdQNcXMbMmUdcTprUSM0qlQysB_aB_VSbhn3iSgMY435SPMusnagoILsK24dLgbENZM0i8w2JKyvBDcIHjaR3gBBcoW8aY4BXcoT3uwUBx6fZqD4iUT0aHHMDOVwzKuAqfxApzK4y7ifHLHZDDvgcGgnk4A'
+    avatar: '/images/avatar_zhang.svg'
   }
 ];
 
@@ -302,7 +302,7 @@ export const DEFAULT_PROFILE: UserProfile = {
   name: '老陈（主理人）',
   phone: '13888888888',
   email: 'chen.owner@pawmanager.com',
-  avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBIKFFB9lvtKA8oO-93zAOIw_44DjQKX7FSXIRwBKqfQn7Dzn4o72_jxk8M2b3erWmi4Dg5zTwAuwI1ngkO4C9Y-WeY4-oC_HBZCkNJbOokxoF1nWmfRjrvG-iz9cCmSl1tidBdp0auA3ndSGmqvIYof6PFgM9sxNCg1HNlT8UX-r9tE7wAb7Iqxg2yx3N64Acoa2ndP0tMoJa8ycyBXmpeCB1YkbKFC_fnS_wGUPm_vN-dkosNioFnPB9wms0zpnSQm7UHKYyhObM',
+  avatar: '/images/avatar_chen.svg',
   role: '超级管理员 / 资深繁育师'
 };
 

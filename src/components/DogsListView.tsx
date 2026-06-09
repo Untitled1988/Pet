@@ -23,6 +23,7 @@ import {
   Copy
 } from 'lucide-react';
 import { Dog, Task, HealthLog } from '../types';
+import { callAiPostWriter, callAiHealthAdvisor } from '../lib/ai';
 
 interface DogsListViewProps {
   dogs: Dog[];
@@ -67,7 +68,7 @@ export default function DogsListView({
   const [newDogWeight, setNewDogWeight] = useState(15.0);
   const [newDogStatus, setNewDogStatus] = useState<'健康' | '生病' | '已售出'>('健康');
   const [newDogRemarks, setNewDogRemarks] = useState('');
-  const [newDogImage, setNewDogImage] = useState('https://lh3.googleusercontent.com/aida-public/AB6AXuAxNFqBdbZ02A5JOpV0VQoJSENyLg9wzS7WbovXpKr-dVhIOI3ybWBg4zVjlzIbAR5LwrY-kclQNqmy3Zs7A20W29zeNJJ5CRIuXgTWsj79xrZxNo7CJRAsfCdaj4WnfF6rssbxvHKZaH2xXBelpgyFQTNN4XI4TZLbe2zFgvplkzh1R9pAXhDAGh7yEPFB0Xhh7-MgaN_3KuUfWep9BT-yIiqF0PNL9OwfyQ3YJflXlxaS9YrSddipjtjuesS2YYlKfB5t6kv2PUM');
+  const [newDogImage, setNewDogImage] = useState('/images/dog_golden.svg');
 
   // New Task form states for profile tab
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -97,28 +98,19 @@ export default function DogsListView({
     setAiResultType('marketing');
     setAiResult('');
     try {
-      const response = await fetch('/api/gemini/post-writer', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          dogName: selectedDog.name,
-          breed: selectedDog.breed,
-          gender: selectedDog.gender,
-          age: selectedDog.birthday,
-          weight: selectedDog.weight,
-          remarks: selectedDog.remarks,
-          status: selectedDog.status
-        })
+      const reply = await callAiPostWriter({
+        dogName: selectedDog.name,
+        breed: selectedDog.breed,
+        gender: selectedDog.gender,
+        age: selectedDog.birthday,
+        weight: selectedDog.weight,
+        remarks: selectedDog.remarks,
+        status: selectedDog.status
       });
-      const data = await response.json();
-      if (data.error) {
-        setAiResult(`AI 宣发文本生成暂时受限: ${data.error}`);
-      } else {
-        setAiResult(data.text || '没有返回文案素材。请稍候重试。');
-      }
+      setAiResult(reply || '没有返回文案素材。请稍候重试。');
     } catch (err: any) {
       console.error(err);
-      setAiResult('无法生成文案。请确认后端服务运行正常并配置了有效的 GEMINI_API_KEY。');
+      setAiResult(err.message || '无法生成宣发文案。请确认后端服务运行或在系统设置菜单配置您的 API Key 启用浏览器直接。');
     } finally {
       setAiLoading(false);
     }
@@ -131,29 +123,20 @@ export default function DogsListView({
     setAiResult('');
     try {
       const dogLogs = healthLogs.filter(h => h.dogId === selectedDog.id);
-      const response = await fetch('/api/gemini/health-advisor', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: selectedDog.name,
-          breed: selectedDog.breed,
-          gender: selectedDog.gender,
-          age: selectedDog.birthday,
-          weight: selectedDog.weight,
-          status: selectedDog.status,
-          remarks: selectedDog.remarks,
-          logs: dogLogs
-        })
+      const reply = await callAiHealthAdvisor({
+        name: selectedDog.name,
+        breed: selectedDog.breed,
+        gender: selectedDog.gender,
+        age: selectedDog.birthday,
+        weight: selectedDog.weight,
+        status: selectedDog.status,
+        remarks: selectedDog.remarks,
+        logs: dogLogs
       });
-      const data = await response.json();
-      if (data.error) {
-        setAiResult(`AI 评估引擎遇到一些故障: ${data.error}`);
-      } else {
-        setAiResult(data.text || '暂无健康指导，一切指标正常！');
-      }
+      setAiResult(reply || '暂无健康指导，一切指标正常！');
     } catch (err: any) {
       console.error(err);
-      setAiResult('无法生成养护诊断。请确认后端服务运行正常并配置了有效的 GEMINI_API_KEY。');
+      setAiResult(err.message || '无法生成养护诊断。请确认后端服务运行或在系统设置菜单配置您的 API Key 启用浏览器直连。');
     } finally {
       setAiLoading(false);
     }
@@ -1046,10 +1029,13 @@ export default function DogsListView({
                 <div className="flex gap-2.5 pt-1 overflow-x-auto no-scrollbar">
                   <span className="text-[10px] text-gray-500 self-center">预设：</span>
                   {[
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuAxNFqBdbZ02A5JOpV0VQoJSENyLg9wzS7WbovXpKr-dVhIOI3ybWBg4zVjlzIbAR5LwrY-kclQNqmy3Zs7A20W29zeNJJ5CRIuXgTWsj79xrZxNo7CJRAsfCdaj4WnfF6rssbxvHKZaH2xXBelpgyFQTNN4XI4TZLbe2zFgvplkzh1R9pAXhDAGh7yEPFB0Xhh7-MgaN_3KuUfWep9BT-yIiqF0PNL9OwfyQ3YJflXlxaS9YrSddipjtjuesS2YYlKfB5t6kv2PUM',
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDm0LMKyR2SBYlcT4EuwfhlulOI7GmFj2RmJd19YiaqtvKb0doF_9BRnyzB-2o7zB_YSyvoJx4Qiue8K1qLHeRsU4xuQreKknHODVsW54AWSUYtweGi1P4HdznAotY_CyD_WsJi6okYj877sEKE_RHMcfAxqPIEckTwmgHm7C1Ruvq5ICE4qnaepIHq0wZUSjVZhc16V_xYOoeFQN6sNtx01YBP10MwdWzkIPu_FbyQlGCXOFmmHG4bWZUpx1jr3HldHcuw9NiObCw',
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuAh63_jYJJ_Tj5AnLXMK1L1t_X4RzAcNJg2WmHeDKAqILacPe9o4YEJAvAuH47nDmJ8rWTFsu9ZMFbBYXLPnUteJjQDWe93mRdEMGuNrfWveLbeDmkwpF7CJQ-hFSTkPMqgVJupVlT764CTLslvyhEDv388Z76yc0UZ4aCp7eFfFK4tUdkL0MrbWJ4XeCNxKQS_qUUCy9znAOja6W77rbTdLS1A_m2YglQ_NLQb_BUsXqP_UHF0bzgQYZy5x7sLI43yIOcakgk45zU',
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuAlENDOH3icoz1LhdWVYDIkZ3qp_9KjvSc-8t7FJTGMAJYJF_KHltlZe2jis9DlIY_0L_cc4_REr7_WsTQGifEFMU_3PwTABxJo8P5efQ6Ujdxykw-anGMl16evVvlZ1zSpqsXzNkDnOAM7d4T46Ybk3d8jlHlbGFjbUD4iJgZeZ2VvuW85sutY7SQ5v2M8Zu0LflARsIPw_4kTw2AsiwbPsbB-3eIWXGNUSAhj0b9nrZFWawOdE4dTMDiW7NfjJZP3q72X-9wISJ4'
+                    '/images/dog_golden.svg',
+                    '/images/dog_shiba.svg',
+                    '/images/dog_corgi.svg',
+                    '/images/dog_labrador.svg',
+                    '/images/dog_french_bulldog.svg',
+                    '/images/dog_beagle.svg',
+                    '/images/dog_samoyed.svg'
                   ].map((preset, idx) => (
                     <button
                       key={idx}

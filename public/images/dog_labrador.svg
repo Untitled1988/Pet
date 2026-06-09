@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100%" height="100%" fill="#FFedd5" rx="16"/>
+  <!-- Labrador stylized portrait -->
+  <path d="M22,34 Q10,48 18,68 Q24,72 32,54" fill="#92400E"/> <!-- Left ear -->
+  <path d="M78,34 Q90,48 82,68 Q76,72 68,54" fill="#92400E"/> <!-- Right ear -->
+  <ellipse cx="50" cy="56" rx="23" ry="21" fill="#B45309"/> <!-- Head and snout -->
+  <path d="M38,62 Q50,56 62,62 Q64,74 50,76 Q36,74 38,62 Z" fill="#78350F"/> <!-- Snout -->
+  <circle cx="41" cy="48" r="3.5" fill="#1E293B"/> <!-- Eyes -->
+  <circle cx="59" cy="48" r="3.5" fill="#1E293B"/>
+  <circle cx="40" cy="46" r="1" fill="#FFFFFF"/>
+  <circle cx="58" cy="46" r="1" fill="#FFFFFF"/>
+  <ellipse cx="50" cy="62" rx="5.5" ry="3.5" fill="#1E293B"/> <!-- Nose -->
+  <path d="M46,68 Q50,71 54,68" stroke="#1E293B" stroke-width="2" stroke-linecap="round" fill="none"/> <!-- Smile -->
+</svg>
