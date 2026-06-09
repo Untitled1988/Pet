@@ -221,13 +221,13 @@ export default function SettingsView({
 
             <div className="space-y-3.5 text-xs text-[#3c4a46] leading-relaxed">
               <p>
-                本系统已通过后端网关无缝接入 <strong>Gemini 3.5 Large Vision & Text Model</strong> 引擎。您的敏感 API 密钥存储于服务器环境，确保数据安全：
+                本系统已通过后端网关无缝接入 <strong>DeepSeek API</strong> 引擎。您的敏感 API 密钥存储于服务器环境，确保数据安全：
               </p>
               
               <div className="bg-[#f4fbf8] p-3 rounded-xl border border-[#2dd4bf]/20 space-y-2">
                 <div className="flex justify-between text-[10px] font-bold text-gray-500">
                   <span>模型引擎</span>
-                  <span className="text-[#006b5f]">gemini-3.5-flash</span>
+                  <span className="text-[#006b5f]">deepseek-chat</span>
                 </div>
                 <div className="flex justify-between text-[10px] font-bold text-gray-500">
                   <span>运行环境</span>

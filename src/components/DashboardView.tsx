@@ -394,7 +394,7 @@ export default function DashboardView({
                   {aiBriefingText}
                 </div>
                 <p className="text-[10px] text-gray-400 text-center">
-                  * 本评测意见基于实况数据，由大语言模型 Gemini 3.5 智能演算输出 *
+                  * 本评测意见基于实况数据，由大语言模型 DeepSeek 智能演算输出 *
                 </p>
               </div>
             )}
