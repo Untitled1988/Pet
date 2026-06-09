@@ -1,0 +1,6 @@
+{
+  "name": "PawManager 宠管家",
+  "description": "一站式专业宠物管理系统，包含多维仪表盘、爱宠档案卡片、健康日志时间轴、日常任务管理、值班表以及系统偏好设置。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
